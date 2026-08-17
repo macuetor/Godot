@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3 uid="uid://bpract1main"]
+
+[ext_resource type="PackedScene" uid="uid://bpract1jugador" path="res://escenes/jugador.tscn" id="1_jugador"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_terra"]
+size = Vector2(800, 50)
+
+[node name="Main" type="Node2D"]
+
+[node name="Jugador" parent="." instance=ExtResource("1_jugador")]
+position = Vector2(400, 300)
+
+[node name="Fons" type="ColorRect" parent="."]
+offset_right = 800.0
+offset_bottom = 600.0
+color = Color(0.12, 0.12, 0.15, 1)
+
+[node name="LimitEsquerra" type="StaticBody2D" parent="."]
+position = Vector2(0, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LimitEsquerra"]
+shape = SubResource("RectangleShape2D_terra")
+
+[node name="LabelInstruccions" type="Label" parent="."]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 400.0
+offset_bottom = 50.0
+text = "Utilitza les fletxes per moure't"

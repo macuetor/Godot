@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="uid://bpract2plataforma"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plataforma"]
+size = Vector2(200, 30)
+
+[node name="Plataforma" type="StaticBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_plataforma")
+
+[node name="Visual" type="ColorRect" parent="."]
+offset_left = -100.0
+offset_top = -15.0
+offset_right = 100.0
+offset_bottom = 15.0
+color = Color(0.5, 0.35, 0.25, 1)

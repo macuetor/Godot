@@ -1,0 +1,160 @@
+[gd_scene load_steps=5 format=3 uid="uid://bpract5nivell1"]
+
+[ext_resource type="Script" path="res://scripts/nivell_1.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/jugador.gd" id="2_jugador"]
+[ext_resource type="Script" path="res://scripts/enemic.gd" id="3_enemic"]
+[ext_resource type="Script" path="res://scripts/moneda.gd" id="4_moneda"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jugador"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_terra"]
+size = Vector2(800, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_enemic"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_area_enemic"]
+size = Vector2(36, 36)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_moneda"]
+radius = 12.0
+
+[node name="Nivell1" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Fons" type="ColorRect" parent="."]
+z_index = -1
+offset_right = 800.0
+offset_bottom = 600.0
+color = Color(0.15, 0.2, 0.15, 1)
+
+[node name="Terra" type="StaticBody2D" parent="."]
+position = Vector2(400, 575)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terra"]
+shape = SubResource("RectangleShape2D_terra")
+
+[node name="Visual" type="ColorRect" parent="Terra"]
+offset_left = -400.0
+offset_top = -25.0
+offset_right = 400.0
+offset_bottom = 25.0
+color = Color(0.3, 0.5, 0.3, 1)
+
+[node name="Jugador" type="CharacterBody2D" parent="."]
+position = Vector2(100, 500)
+script = ExtResource("2_jugador")
+
+[node name="Sprite2D" type="Sprite2D" parent="Jugador"]
+
+[node name="ColorRect" type="ColorRect" parent="Jugador/Sprite2D"]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+color = Color(0.2, 0.6, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Jugador"]
+shape = SubResource("RectangleShape2D_jugador")
+
+[node name="Enemic1" type="CharacterBody2D" parent="."]
+position = Vector2(400, 500)
+script = ExtResource("3_enemic")
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemic1"]
+
+[node name="ColorRect" type="ColorRect" parent="Enemic1/Sprite2D"]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+color = Color(0.9, 0.2, 0.2, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemic1"]
+shape = SubResource("RectangleShape2D_enemic")
+
+[node name="AreaDany" type="Area2D" parent="Enemic1"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemic1/AreaDany"]
+shape = SubResource("RectangleShape2D_area_enemic")
+
+[node name="Moneda1" type="Area2D" parent="."]
+position = Vector2(200, 450)
+script = ExtResource("4_moneda")
+
+[node name="Sprite2D" type="Sprite2D" parent="Moneda1"]
+
+[node name="ColorRect" type="ColorRect" parent="Moneda1/Sprite2D"]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+color = Color(1, 0.85, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Moneda1"]
+shape = SubResource("CircleShape2D_moneda")
+
+[node name="Moneda2" type="Area2D" parent="."]
+position = Vector2(350, 400)
+script = ExtResource("4_moneda")
+
+[node name="Sprite2D" type="Sprite2D" parent="Moneda2"]
+
+[node name="ColorRect" type="ColorRect" parent="Moneda2/Sprite2D"]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+color = Color(1, 0.85, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Moneda2"]
+shape = SubResource("CircleShape2D_moneda")
+
+[node name="Moneda3" type="Area2D" parent="."]
+position = Vector2(500, 450)
+script = ExtResource("4_moneda")
+
+[node name="Sprite2D" type="Sprite2D" parent="Moneda3"]
+
+[node name="ColorRect" type="ColorRect" parent="Moneda3/Sprite2D"]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+color = Color(1, 0.85, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Moneda3"]
+shape = SubResource("CircleShape2D_moneda")
+
+[node name="Moneda4" type="Area2D" parent="."]
+position = Vector2(650, 400)
+script = ExtResource("4_moneda")
+
+[node name="Sprite2D" type="Sprite2D" parent="Moneda4"]
+
+[node name="ColorRect" type="ColorRect" parent="Moneda4/Sprite2D"]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+color = Color(1, 0.85, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Moneda4"]
+shape = SubResource("CircleShape2D_moneda")
+
+[node name="Moneda5" type="Area2D" parent="."]
+position = Vector2(750, 450)
+script = ExtResource("4_moneda")
+
+[node name="Sprite2D" type="Sprite2D" parent="Moneda5"]
+
+[node name="ColorRect" type="ColorRect" parent="Moneda5/Sprite2D"]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+color = Color(1, 0.85, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Moneda5"]
+shape = SubResource("CircleShape2D_moneda")

@@ -1,0 +1,81 @@
+[gd_scene load_steps=2 format=3 uid="uid://bpract3menu"]
+
+[ext_resource type="Script" path="res://scripts/menu_principal.gd" id="1_script"]
+
+[node name="MenuPrincipal" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Fons" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1, 0.1, 0.15, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -150.0
+offset_right = 150.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Titols" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "EL MEU VIDEOJOC"
+horizontal_alignment = 1
+
+[node name="Espai1" type="Control" parent="VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 30)
+
+[node name="BotoJugar" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(200, 50)
+text = "JUGAR"
+size_flags_horizontal = 4
+
+[node name="BotoOpcions" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(200, 50)
+text = "OPCIONS"
+size_flags_horizontal = 4
+
+[node name="BotoSortir" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(200, 50)
+text = "SORTIR"
+size_flags_horizontal = 4
+
+[node name="Version" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -30.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "v1.0 - Batxillerat 2026"
+horizontal_alignment = 2
+
+[connection signal="pressed" from="VBoxContainer/BotoJugar" to="." method="_on_jugar_pressed"]
+[connection signal="pressed" from="VBoxContainer/BotoOpcions" to="." method="_on_opcions_pressed"]
+[connection signal="pressed" from="VBoxContainer/BotoSortir" to="." method="_on_sortir_pressed"]
